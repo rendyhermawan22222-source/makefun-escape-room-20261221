@@ -1,5 +1,10 @@
 # The Tide Ledger — One Room, Three Locks, the Sea Comes Back at Dawn
 
+[![make.fun · best-escape-room-game-20261221-1600](https://make.fun/badge/best-escape-room-game-20261221-1600.svg)](https://make.fun/bounty/best-escape-room-game-20261221-1600?utm_source=github&utm_medium=readme&utm_campaign=best-escape-room-game-20261221-1600)
+[![rank](https://make.fun/badge/best-escape-room-game-20261221-1600/rendyhermawan22222-source/makefun-escape-room-20261221/rank.svg)](https://make.fun/bounty/best-escape-room-game-20261221-1600/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-escape-room-game-20261221-1600)
+[![reward](https://make.fun/badge/best-escape-room-game-20261221-1600/rendyhermawan22222-source/makefun-escape-room-20261221/reward.svg)](https://make.fun/bounty/best-escape-room-game-20261221-1600?utm_source=github&utm_medium=readme&utm_campaign=best-escape-room-game-20261221-1600)
+
+
 A complete escape-room game for the make.fun bounty
 [Make the best escape room game](https://make.fun/bounty/best-escape-room-game-20261221-1600).
 Static files, no build step, no network: serve `game/` with any static HTTP
