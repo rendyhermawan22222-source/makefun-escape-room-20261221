@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Tide Ledger — One Room, Three Locks, the Sea Comes Back at Dawn</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #071018; color: #e8dcc0; font-family: Georgia, 'Times New Roman', serif;
+         display: flex; flex-direction: column; align-items: center; min-height: 100vh; }
+  #hud { width: 1280px; max-width: 100vw; display: flex; align-items: center; gap: 14px;
+         padding: 8px 14px; background: linear-gradient(#16283a, #0d1a29);
+         border-bottom: 3px solid #b08a3e; }
+  #hud h1 { font-size: 25px; letter-spacing: 2px; color: #f2d492; white-space: nowrap;
+            text-shadow: 0 2px 0 #000; }
+  #hud h1 small { display: block; font-size: 11.5px; letter-spacing: 1.4px; color: #9fc3d8;
+                  font-style: italic; }
+  .stat { background: #0a141f; border: 1px solid #3d5a74; border-radius: 8px; padding: 4px 10px;
+          text-align: center; min-width: 92px; }
+  .stat b { display: block; font-size: 19px; color: #ffe9b0; font-variant-numeric: tabular-nums; }
+  .stat span { font-size: 10px; letter-spacing: 1.6px; color: #8fb2c9; text-transform: uppercase; }
+  #locks b { letter-spacing: 3px; }
+  #tidewrap { flex: 1; min-width: 120px; }
+  #tidewrap span { font-size: 10px; letter-spacing: 1.6px; color: #8fb2c9; text-transform: uppercase; }
+  #tidebar { height: 14px; border: 1px solid #3d5a74; border-radius: 7px; overflow: hidden;
+             background: #0a141f; margin-top: 3px; }
+  #tidefill { height: 100%; width: 4%; background: linear-gradient(90deg, #1d6f8e, #37b6d9, #bfeef7);
+              transition: width .5s; }
+  button { font-family: inherit; cursor: pointer; background: #24435f; color: #ffe9b0;
+           border: 1px solid #b08a3e; border-radius: 8px; padding: 8px 13px; font-size: 14px; }
+  button:hover { background: #2f567c; }
+  #stage { position: relative; width: 1280px; max-width: 100vw; }
+  canvas { display: block; width: 100%; height: auto; background: #0b1622; cursor: pointer; }
+  #tip { position: absolute; pointer-events: none; background: rgba(6,14,22,.92); color: #ffe9b0;
+         border: 1px solid #b08a3e; border-radius: 6px; padding: 3px 9px; font-size: 14px;
+         display: none; white-space: nowrap; z-index: 5; }
+  #below { width: 1280px; max-width: 100vw; display: flex; gap: 12px; padding: 9px 14px 12px;
+           background: linear-gradient(#0d1a29, #08121d); border-top: 3px solid #b08a3e; }
+  #inv { display: flex; gap: 8px; align-items: stretch; }
+  .slot { width: 86px; min-height: 64px; border: 2px dashed #3d5a74; border-radius: 10px;
+          background: #0a141f; text-align: center; padding: 5px 2px; color: #5f7d94; font-size: 11px; }
+  .slot.full { border-style: solid; border-color: #b08a3e; color: #ffe9b0; cursor: pointer; }
+  .slot.sel { outline: 3px solid #37b6d9; }
+  .slot .ico { font-size: 27px; line-height: 1.15; display: block; }
+  #logbox { flex: 1; min-width: 0; }
+  #objective { color: #ffd97a; font-size: 16.5px; margin-bottom: 3px; }
+  #objective::before { content: "⚓ Objective: "; color: #9fc3d8; }
+  #log { color: #cfe3ee; font-size: 15px; line-height: 1.35; min-height: 40px; }
+  #formula { color: #7fa3ba; font-size: 12.5px; font-style: italic; margin-top: 2px; }
+</style>
+</head>
+<body>
+<header id="hud">
+  <h1>THE TIDE LEDGER<small>one room · three locks · every clue written on the room itself</small></h1>
+  <div class="stat" id="locks"><b>🔒🔒🔒</b><span>locks 0 / 3</span></div>
+  <div class="stat"><b id="clock">10:00</b><span>until flood</span></div>
+  <div id="tidewrap"><span>🌊 tide rising — wrong codes let the sea in (+30s)</span>
+    <div id="tidebar"><div id="tidefill"></div></div></div>
+  <div class="stat"><b id="score">0</b><span>score</span></div>
+  <button id="hint">💡 Hint (3)</button>
+  <button id="restart">↻ Restart</button>
+</header>
+<div id="stage">
+  <canvas id="cv" width="1280" height="640"></canvas>
+  <div id="tip"></div>
+</div>
+<footer id="below">
+  <div id="inv"></div>
+  <div id="logbox">
+    <div id="objective"></div>
+    <div id="log"></div>
+    <div id="formula">Score = seconds left × 10 + locks opened × 500 − hints × 150 − wrong codes × 100 · Click the room to search it · Keys 1–9 type on the keypad · Esc closes a close-up</div>
+  </div>
+</footer>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
